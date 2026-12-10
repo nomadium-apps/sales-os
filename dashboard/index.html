@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales OS</title>
+<meta name="claude:search" content="Nomadium Sales OS dashboard for a coach: pipeline funnel, close rate, revenue, speed to lead, hottest leads, a lead board and a post-call form, read live from Supabase. Editorial cream and ink look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f8f4ee; --paper:#fffdf9; --ink:#1b1715; --ink-2:#5c524b; --mute:#8d827a;
+  --line:#e8dfd3; --sand:#efe6da; --blush:#f3e4dd; --accent:#47cb95; --accent-ink:#17563d;
+  --good:#2f7a55; --warn:#b4772c; --bad:#9a3b3b;
+  --serif:'Fraunces',Georgia,serif; --sans:'Mulish',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.5vw,64px);line-height:1.02}
+h2{font-size:30px;line-height:1.1}
+h3{font-size:20px}
+.serif-i{font-family:var(--serif);font-style:italic;font-weight:300}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:22px;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.by{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+.seg button{border:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;cursor:pointer;color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:var(--ivory)}
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:52ch;margin:20px 0 0;font-weight:300}
+.hero p.lead b{font-weight:600;color:var(--ink)}
+.before{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.before .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.before .row:last-child{border:0}
+.before .n{font-family:var(--serif);font-size:26px}
+.before .d{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.delta{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blush);color:var(--accent-ink)}
+.delta.down{background:#f6e3e3;color:var(--bad)}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:36px 0 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .v{font-family:var(--serif);font-size:38px;line-height:1;margin-top:10px}
+.tile .v small{font-size:18px;color:var(--mute)}
+.tile .s{font-size:12px;color:var(--mute);margin-top:8px}
+.tile.accent{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.tile.accent .eyebrow,.tile.accent .s,.tile.accent .v small{color:#cfc4b8}
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.sec-h p{margin:6px 0 0;color:var(--ink-2);font-weight:300}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+/* needs you */
+.todo{display:flex;flex-direction:column;gap:12px}
+.todo .it{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.todo .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}
+.todo .dot.bad{background:var(--bad)} .todo .dot.good{background:var(--good)}
+.todo .t{font-weight:500} .todo .m{font-size:13px;color:var(--mute);margin-top:2px}
+.todo .act{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;white-space:nowrap}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center;font-style:italic;font-family:var(--serif);font-size:17px}
+/* funnel */
+.funnel .st{display:grid;grid-template-columns:120px 1fr 60px 70px;gap:14px;align-items:center;padding:9px 0}
+.funnel .bar{height:14px;border-radius:999px;background:var(--sand);overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.funnel .lbl{font-size:13px;letter-spacing:.04em}
+.funnel .n{font-family:var(--serif);font-size:20px;text-align:right}
+.funnel .p{font-size:12px;color:var(--mute);text-align:right}
+/* hot leads */
+.hot{display:flex;flex-direction:column}
+.hot .l{display:grid;grid-template-columns:42px 1fr auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.hot .l:last-child{border:0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--accent-ink)}
+.hot .nm{font-weight:500} .hot .sub{font-size:12px;color:var(--mute);margin-top:2px}
+.score{font-family:var(--serif);font-size:20px;min-width:44px;text-align:right}
+.pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--sand);color:var(--ink-2);white-space:nowrap}
+.pill.won{background:#dff2e8;color:var(--good)} .pill.lost{background:#f6e3e3;color:var(--bad)} .pill.not_yet{background:#f6ecd9;color:var(--warn)} .pill.new{background:var(--blush);color:var(--accent-ink)}
+/* board */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea,button.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+button.btn{background:var(--ink);color:var(--ivory);border-color:var(--ink);cursor:pointer;letter-spacing:.06em;text-transform:uppercase;font-size:12px;font-weight:600;padding:12px 20px}
+button.btn.ghost{background:transparent;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fbf7f1}
+td.num{font-family:var(--serif);font-size:18px}
+.src{font-size:12px;color:var(--mute)}
+/* form */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:6px}
+.form select,.form input,.form textarea{width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.loading{padding:120px 0;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:22px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 18px}.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand" id="brand">Sales OS<small>by Nomadium</small></div>
+    <div class="by">
+      <span class="seg" id="range">
+        <button data-d="30" class="on">30 days</button><button data-d="60">60 days</button><button data-d="90">90 days</button>
+      </span>
+      <span id="today"></span>
+    </div>
+  </div>
+
+  <div id="app"><div class="loading">Pulling your pipeline together…</div></div>
+
+  <footer>
+    <span>Sales Operating System</span>
+    <span>Built and run by Nomadium</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- config ---------- */
+const SB_URL='https://xwhtoytboaxaluqzahck.supabase.co';
+const SB_KEY='sb_publishable_09AlpqIQF3GW-WQwBljowA_jUVQWcTC'; // publishable key: safe in a browser, RLS decides what it can see
+const COACH_SLUG=new URLSearchParams(location.search).get('coach')||'hannah';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const api=async(path,opt={})=>{const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{...H,...(opt.headers||{})},...opt});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null;};
+
+let coach,leads=[],payments=[],baseline=null,days=30;
+const $=s=>document.querySelector(s);
+const fmtGBP=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const ago=d=>{const h=(Date.now()-new Date(d))/36e5;if(h<1)return 'just now';if(h<24)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago'};
+const label={new:'New',replied:'Replied',booked:'Booked',showed:'Showed',no_show:'No show',offer_made:'Offer made',won:'Client',not_yet:'Not yet',lost:'Lost'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load(){
+  const c=await api(`coaches?select=*&slug=eq.${COACH_SLUG}`); coach=c[0];
+  if(!coach){$('#app').innerHTML='<div class="loading">No coach found.</div>';return;}
+  document.documentElement.style.setProperty('--accent',coach.accent_hex||'#47cb95');
+  document.title=coach.business_name+' · Sales OS';
+  $('#brand').innerHTML=esc(coach.business_name)+'<small>Sales OS by Nomadium</small>';
+  const testFilter=coach.test_mode?'':'&is_test=eq.false';
+  [leads,payments,baseline]=await Promise.all([
+    api(`leads?select=*&coach_id=eq.${coach.id}${testFilter}&order=created_at.desc`),
+    api(`payments?select=*&coach_id=eq.${coach.id}${testFilter}`),
+    api(`baseline?select=*&coach_id=eq.${coach.id}`).then(r=>r[0]||null)
+  ]);
+  render();
+}
+
+function render(){
+  const since=Date.now()-days*864e5;
+  const inRange=leads.filter(l=>new Date(l.created_at)>=since);
+  const won=inRange.filter(l=>l.won_at), replied=inRange.filter(l=>l.replied_at), booked=inRange.filter(l=>l.booked_at),
+        showed=inRange.filter(l=>l.showed===true), offered=inRange.filter(l=>l.offer_made_at);
+  const paid=payments.filter(p=>new Date(p.paid_at)>=since);
+  const rev=paid.reduce((s,p)=>s+Number(p.amount),0);
+  const recovered=paid.filter(p=>p.source_tag==='recovered').reduce((s,p)=>s+Number(p.amount),0);
+  const closeRate=pct(won.length,inRange.length);
+  const showRate=pct(showed.length,booked.length);
+  // speed to lead
+  const answered=inRange.filter(l=>l.first_reply_at);
+  const avgH=answered.length?answered.reduce((s,l)=>s+(new Date(l.first_reply_at)-new Date(l.created_at))/36e5,0)/answered.length:null;
+  const unanswered=leads.filter(l=>!l.first_reply_at&&l.status==='new'&&Date.now()-new Date(l.created_at)>24*36e5);
+  const open=l=>!['won','lost','not_yet'].includes(l.status);
+  const quiet=l=>(Date.now()-new Date(l.last_activity_at))/864e5;
+  const stuck=leads.filter(l=>open(l)&&l.status!=='new'&&quiet(l)>5&&quiet(l)<=21).sort((a,b)=>b.lead_score-a.lead_score);
+  const stuckShown=stuck.slice(0,5);
+  const upcoming=leads.filter(l=>l.call_at&&new Date(l.call_at)>Date.now()&&new Date(l.call_at)<Date.now()+48*36e5);
+  const hot=leads.filter(open).sort((a,b)=>b.lead_score-a.lead_score).slice(0,6);
+  // baseline per period
+  let bl=null; if(baseline){const f=days/baseline.period_days; bl={enq:baseline.enquiries*f,calls:baseline.calls*f,clients:baseline.clients*f,rev:baseline.revenue*f,close:pct(baseline.clients,baseline.enquiries)};}
+  const first=coach.first_name;
+  const delta=(now,before,money)=>{if(before==null)return '';const d=now-before;const s=money?fmtGBP(Math.abs(d)):Math.abs(Math.round(d));return `<span class="delta ${d<0?'down':''}">${d>=0?'+':'−'}${s}</span>`};
+
+  $('#app').innerHTML=`
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Your pipeline · last ${days} days</div>
+      <h1>${esc(first)}, <span class="serif-i">here's where</span><br>your sales stand.</h1>
+      <p class="lead"><b>${inRange.length} enquiries</b> came in, <b>${booked.length}</b> booked a call, <b>${showed.length}</b> showed up and <b>${won.length}</b> became clients. That's <b>${fmtGBP(rev)}</b> tracked${recovered?`, of which <b>${fmtGBP(recovered)}</b> came back from follow-ups the system sent for you`:''}.</p>
+    </div>
+    <div class="before">
+      <div class="eyebrow" style="margin-bottom:8px">Before the system vs now</div>
+      ${bl?`
+      <div class="row"><div><div class="n">${closeRate}%</div><div class="d">Close rate · was ${bl.close}%</div></div>${delta(closeRate,bl.close)}</div>
+      <div class="row"><div><div class="n">${won.length}</div><div class="d">Clients · was ${Math.round(bl.clients)}</div></div>${delta(won.length,bl.clients)}</div>
+      <div class="row"><div><div class="n">${fmtGBP(rev)}</div><div class="d">Revenue · was ${fmtGBP(bl.rev)}</div></div>${delta(rev,bl.rev,true)}</div>`
+      :`<div class="empty">Add a baseline and this compares every number with life before the system.</div>`}
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="eyebrow">Enquiries</div><div><div class="v">${inRange.length}</div><div class="s">${Object.entries(inRange.reduce((m,l)=>(m[l.source]=(m[l.source]||0)+1,m),{})).map(([k,v])=>`${v} ${k}`).join(' · ')||'none yet'}</div></div></div>
+    <div class="tile"><div class="eyebrow">Replied</div><div><div class="v">${pct(replied.length,inRange.length)}<small>%</small></div><div class="s">${replied.length} of ${inRange.length}</div></div></div>
+    <div class="tile"><div class="eyebrow">Booked</div><div><div class="v">${booked.length}</div><div class="s">${showRate}% showed up</div></div></div>
+    <div class="tile"><div class="eyebrow">Close rate</div><div><div class="v">${closeRate}<small>%</small></div><div class="s">${won.length} clients from ${inRange.length}</div></div></div>
+    <div class="tile"><div class="eyebrow">Speed to lead</div><div><div class="v">${avgH==null?'–':avgH<1?Math.round(avgH*60)+'<small>m</small>':avgH.toFixed(1)+'<small>h</small>'}</div><div class="s">avg first reply · ${unanswered.length} waiting &gt;24h</div></div></div>
+    <div class="tile accent"><div class="eyebrow">Revenue tracked</div><div><div class="v">${fmtGBP(rev)}</div><div class="s">${recovered?fmtGBP(recovered)+' recovered by follow-ups':paid.length+' payments'}</div></div></div>
+  </div>
+
+  <section>
+    <div class="sec-h"><div><h2>Needs you today</h2><p>The only list you have to look at. Everything else runs itself.</p></div><div class="eyebrow">${unanswered.length+stuckShown.length+upcoming.length} to do${stuck.length>5?' · '+(stuck.length-5)+' more quiet leads on the board':''}</div></div>
+    <div class="todo">
+      ${unanswered.map(l=>`<div class="it"><span class="dot bad"></span><div><div class="t">${esc(l.first_name||l.email)} has been waiting ${ago(l.created_at)}</div><div class="m">Came in via ${esc(l.source)} · no reply from you yet · leads answered inside an hour book far more often</div></div><a class="act" href="#board" onclick="pick('${l.id}')">Reply now</a></div>`).join('')}
+      ${upcoming.map(l=>`<div class="it"><span class="dot good"></span><div><div class="t">Call with ${esc(l.first_name)} · ${new Date(l.call_at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</div><div class="m">Reminder and prep sent · log the outcome after</div></div><a class="act" href="#postcall" onclick="pick('${l.id}')">Prep</a></div>`).join('')}
+      ${stuckShown.map(l=>`<div class="it"><span class="dot"></span><div><div class="t">${esc(l.first_name||l.email)} has gone quiet (${label[l.status]}, ${ago(l.last_activity_at)})</div><div class="m">${l.next_step?esc(l.next_step):'Nothing scheduled · a personal nudge usually revives these'}</div></div><a class="act" href="#postcall" onclick="pick('${l.id}')">Nudge</a></div>`).join('')}
+      ${(unanswered.length+stuckShown.length+upcoming.length)?'':'<div class="empty">Nothing waiting on you. Go and enjoy your day.</div>'}
+    </div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="card funnel">
+        <div class="sec-h"><div><h3>The funnel</h3><p>Where leads drop off, last ${days} days</p></div></div>
+        ${[['Enquiry',inRange.length],['Replied',replied.length],['Booked',booked.length],['Showed',showed.length],['Offer made',offered.length],['Client',won.length]].map(([k,v])=>`<div class="st"><span class="lbl">${k}</span><span class="bar"><i style="width:${pct(v,inRange.length)}%"></i></span><span class="n">${v}</span><span class="p">${pct(v,inRange.length)}%</span></div>`).join('')}
+      </div>
+      <div class="card hot">
+        <div class="sec-h"><div><h3>Hottest leads</h3><p>Scored on where they came from and how far they've come</p></div></div>
+        ${hot.map(l=>`<div class="l"><div class="av">${esc((l.first_name||'?')[0])}</div><div><div class="nm">${esc(l.full_name||l.first_name)}</div><div class="sub">${esc(l.source)} · ${l.instagram_handle?esc(l.instagram_handle)+' · ':''}last touch ${ago(l.last_activity_at)}</div></div><span class="pill ${l.status}">${label[l.status]}</span><span class="score">${l.lead_score}</span></div>`).join('')||'<div class="empty">No open leads right now.</div>'}
+      </div>
+    </div>
+  </section>
+
+  <section id="board">
+    <div class="sec-h"><div><h2>Lead board</h2><p>Every enquiry, updated by the system as things happen. You never type into this.</p></div></div>
+    <div class="tools">
+      <input id="q" placeholder="Search a name or handle" oninput="board()">
+      <select id="st" onchange="board()"><option value="">All statuses</option>${Object.entries(label).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+      <span class="src" id="count"></span>
+    </div>
+    <table><thead><tr><th>Lead</th><th>Source</th><th>Status</th><th>Came in</th><th>Last touch</th><th>Next step</th><th style="text-align:right">Score</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section id="postcall">
+    <div class="grid2">
+      <div>
+        <div class="eyebrow">After a call</div>
+        <h2 style="margin-top:10px">Log what happened.</h2>
+        <p style="color:var(--ink-2);font-weight:300;line-height:1.6;max-width:40ch">Thirty seconds, once per call. The system takes it from here: the right follow-up goes out, the lead moves on the board, and the numbers above update.</p>
+      </div>
+      <div class="card">
+        <div class="form">
+          <div class="full"><label>Who</label><select id="f_lead">${leads.filter(open).map(l=>`<option value="${l.id}">${esc(l.full_name||l.first_name||l.email)} · ${label[l.status]}</option>`).join('')}</select></div>
+          <div><label>Outcome</label><select id="f_out"><option value="showed">Showed · no offer yet</option><option value="offer_made">Offer made</option><option value="won">Said yes</option><option value="not_yet">Not yet</option><option value="lost">Not a fit</option><option value="no_show">Didn't show</option></select></div>
+          <div><label>Objection, if any</label><input id="f_obj" placeholder="Timing, price, partner…"></div>
+          <div class="full"><label>Next step</label><input id="f_next" placeholder="e.g. follow up Friday with the payment plan"></div>
+          <div class="full"><button class="btn" onclick="savePostCall()">Save and let the system run</button><div class="note">Saved straight to your records. Nothing goes to the lead until the system decides the right message.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+  board();
+}
+
+function board(){
+  const q=($('#q')?.value||'').toLowerCase(), st=$('#st')?.value||'';
+  const rows=leads.filter(l=>(!st||l.status===st)&&(!q||(l.full_name||'').toLowerCase().includes(q)||(l.instagram_handle||'').toLowerCase().includes(q)||(l.email||'').toLowerCase().includes(q)));
+  $('#count').textContent=rows.length+' leads';
+  $('#rows').innerHTML=rows.map(l=>`<tr><td><b>${esc(l.full_name||l.first_name)}</b><div class="src">${esc(l.instagram_handle||l.email||'')}</div></td><td class="src">${esc(l.source)}</td><td><span class="pill ${l.status}">${label[l.status]}</span></td><td class="src">${new Date(l.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td class="src">${ago(l.last_activity_at)}</td><td class="src">${esc(l.next_step||l.objection||'')}</td><td class="num" style="text-align:right">${l.lead_score}</td></tr>`).join('');
+}
+function pick(id){const s=$('#f_lead');if(s){s.value=id;}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+
+async function savePostCall(){
+  const id=$('#f_lead').value, out=$('#f_out').value, obj=$('#f_obj').value, next=$('#f_next').value;
+  const now=new Date().toISOString();
+  const patch={status:out,last_activity_at:now,objection:obj||null,next_step:next||null};
+  if(out==='showed'||out==='offer_made'||out==='won'||out==='not_yet'){patch.showed=true;}
+  if(out==='no_show')patch.showed=false;
+  if(out==='offer_made'||out==='won'||out==='not_yet')patch.offer_made_at=patch.offer_made_at||now;
+  if(out==='won')patch.won_at=now; if(out==='not_yet')patch.not_yet_at=now; if(out==='lost')patch.lost_at=now;
+  try{
+    await api(`leads?id=eq.${id}`,{method:'PATCH',body:JSON.stringify(patch),headers:{Prefer:'return=minimal'}});
+    await api('events',{method:'POST',body:JSON.stringify({coach_id:coach.id,lead_id:id,kind:out,detail:{objection:obj,next_step:next,via:'dashboard'}}),headers:{Prefer:'return=minimal'}});
+    toast('Saved. The system has it from here.');
+    leads=await api(`leads?select=*&coach_id=eq.${coach.id}${coach.test_mode?'':'&is_test=eq.false'}&order=created_at.desc`);
+    render(); location.hash='#board';
+  }catch(e){toast('Could not save: '+e.message.slice(0,80));}
+}
+
+document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#range button').forEach(x=>x.classList.remove('on'));b.classList.add('on');days=+b.dataset.d;render();});
+$('#today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+load().catch(e=>{$('#app').innerHTML='<div class="loading">Could not load: '+esc(e.message)+'</div>'});
+</script>
+</body>
+</html>
