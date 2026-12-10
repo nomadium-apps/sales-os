@@ -181,7 +181,7 @@ function render(){
   // baseline per period
   let bl=null; if(baseline){const f=days/baseline.period_days; bl={enq:baseline.enquiries*f,calls:baseline.calls*f,clients:baseline.clients*f,rev:baseline.revenue*f,close:pct(baseline.clients,baseline.enquiries)};}
   const first=coach.first_name;
-  const delta=(now,before,money)=>{if(before==null)return '';const d=now-before;const s=money?fmtGBP(Math.abs(d)):Math.abs(Math.round(d));return `<span class="delta ${d<0?'down':''}">${d>=0?'+':'−'}${s}</span>`};
+  const delta=(now,before,money)=>{if(before==null)return '';const d=now-before;if(!money&&Math.round(d)===0)return '<span class="delta">same</span>';const s=money?fmtGBP(Math.abs(d)):Math.abs(Math.round(d));return `<span class="delta ${d<0?'down':''}">${d>=0?'+':'−'}${s}</span>`};
 
   $('#app').innerHTML=`
   <div class="hero">

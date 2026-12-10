@@ -62,6 +62,6 @@ begin
   update leads set first_reply_at = created_at + interval '2 hours' where email='fresh3@example.com';
 
   insert into baseline (coach_id,period_days,enquiries,calls,clients,revenue,notes)
-  values (c,90,54,21,7,16800,'From her inbox and Stripe, Sep to Nov 2026, before the system')
-  on conflict (coach_id) do update set enquiries=excluded.enquiries, calls=excluded.calls, clients=excluded.clients, revenue=excluded.revenue;
+  values (c,90,54,18,4,9600,'From her inbox and Stripe, the 90 days before the system')
+  on conflict (coach_id) do update set enquiries=excluded.enquiries, calls=excluded.calls, clients=excluded.clients, revenue=excluded.revenue, notes=excluded.notes;
 end $$;
